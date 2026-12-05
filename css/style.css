@@ -102,19 +102,29 @@ h1, h2, h3, p, dl, dd, figure {
   border: 0;
 }
 
+/* Hidden completely until a keyboard user presses Tab */
 .skip-link {
   position: absolute;
   left: 1rem;
-  top: -3rem;
+  top: 1rem;
   z-index: 50;
   padding: 0.5rem 0.75rem;
   background: var(--paper);
   border: 1px solid var(--hairline);
   font-size: 0.85rem;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
-.skip-link:focus {
-  top: 1rem;
+.skip-link:focus,
+.skip-link:focus-visible {
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
 }
 
 .text-link {
