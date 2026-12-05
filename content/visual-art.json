@@ -1,0 +1,390 @@
+{
+  "defaultCollection": "drawing",
+  "collections": [
+    {
+      "id": "photography",
+      "title": "Photography",
+      "folder": "assets/visual-art/photography/",
+      "description": "",
+      "sections": [
+        {
+          "layout": "masonry",
+          "columns": 3,
+          "images": [
+            {
+              "file": "000037220021.jpeg",
+              "title": "Zion Valley at Sunrise"
+            },
+            {
+              "file": "000037220030.jpeg",
+              "title": "Bryce Canyon"
+            },
+            {
+              "file": "000037230007.jpeg",
+              "title": "The Alps from Chamonix"
+            },
+            {
+              "file": "000037240003.jpeg",
+              "title": "The Fin"
+            },
+            {
+              "file": "000037240009.jpeg",
+              "title": "On the Dunes"
+            },
+            {
+              "file": "301186e9-1c46-490d-9606-a71cbf151b30.jpg",
+              "title": "301186E9 1C46 490D 9606 A71CBF151B30"
+            },
+            {
+              "file": "000037240032.jpeg",
+              "title": "Time for Hot Chocolate"
+            },
+            {
+              "file": "23f6b83b-8eca-40c3-bf79-f98d6016870a.jpg",
+              "title": "23F6B83B 8ECA 40C3 BF79 F98D6016870A"
+            },
+            {
+              "file": "photos-from-bryce00086404.jpg",
+              "title": "The Way Down"
+            },
+            {
+              "file": "e5412a28-84cb-4b79-9092-b27f670288cf.jpg",
+              "title": "E5412A28 84CB 4B79 9092 B27F670288CF"
+            },
+            {
+              "file": "000037240011.jpeg",
+              "title": "Dense Green Road"
+            },
+            {
+              "file": "photos-from-bryce00086409.jpg",
+              "title": "The Valley Trees"
+            },
+            {
+              "file": "photos-from-bryce00086419.jpg",
+              "title": "Bryce Canyon in Shadow"
+            },
+            {
+              "file": "photos-from-bryce00086421.jpg",
+              "title": "Bryce Canyon View from the Top"
+            },
+            {
+              "file": "photos-from-bryce00086417.jpg",
+              "title": "Bryce Canyon at Sunrise"
+            },
+            {
+              "file": "photos-from-crater00086400.jpg",
+              "title": "The Road next to the Crater"
+            },
+            {
+              "file": "photos-from-crater00086413.jpg",
+              "title": "The Peak"
+            },
+            {
+              "file": "000037240034.jpeg",
+              "title": "Mountain Maintenance"
+            },
+            {
+              "file": "img-2870.jpeg",
+              "title": "Above a Sea of Clouds"
+            },
+            {
+              "file": "photos-from-redwoods00086414.jpg",
+              "title": "The Shrouded Bridge"
+            },
+            {
+              "file": "photos-from-crater00086428.jpg",
+              "title": "The View from the Edge"
+            },
+            {
+              "file": "photos-from-redwoods00086400.jpg",
+              "title": "Path in the Wods"
+            },
+            {
+              "file": "000037220022.jpeg",
+              "title": "Zion Valley in Shadow"
+            },
+            {
+              "file": "000037240035.jpeg",
+              "title": "",
+              "hidden": true
+            },
+            {
+              "file": "photos-from-bryce00086413.jpg",
+              "title": "",
+              "hidden": true
+            },
+            {
+              "file": "photos-from-redwoods00086412.jpg",
+              "title": "",
+              "hidden": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "painting",
+      "title": "Painting",
+      "folder": "assets/visual-art/painting/",
+      "description": "",
+      "sections": [
+        {
+          "layout": "masonry",
+          "columns": 3,
+          "images": [
+            {
+              "file": "img-6177-2.jpeg",
+              "title": "College Dessert"
+            },
+            {
+              "file": "img-6095.jpeg",
+              "title": "Mi Paella"
+            },
+            {
+              "file": "0c8569bf-6657-4856-8282-13ae069cbbc6.jpeg",
+              "title": "0C8569BF 6657 4856 8282 13AE069CBBC6"
+            },
+            {
+              "file": "img-3553.jpeg",
+              "title": "Family Portrait"
+            },
+            {
+              "file": "img-0945.jpg",
+              "title": "A Music Duet"
+            },
+            {
+              "file": "2d5ff5b8-2546-4608-9691-77cd341c9541-1280x1280.jpg",
+              "title": "Barracuda Tryptic"
+            },
+            {
+              "file": "img-1477.jpeg",
+              "title": "Penguin"
+            },
+            {
+              "file": "img-3209.jpeg",
+              "title": "Watercolor Outfit Studies"
+            },
+            {
+              "file": "img-1478.jpeg",
+              "title": "Banana Slug"
+            },
+            {
+              "file": "img-1475.jpeg",
+              "title": "Puffin"
+            },
+            {
+              "file": "img-1721.jpeg",
+              "title": "Place de la Bastille from a Cafe"
+            },
+            {
+              "file": "img-1480.jpeg",
+              "title": "Pain au Chocolat"
+            },
+            {
+              "file": "img-1722.jpeg",
+              "title": "IMG 1722"
+            },
+            {
+              "file": "img-2623.jpeg",
+              "title": "Strasbourg Cathedral in the Fog"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawing",
+      "title": "Drawing & Illustration",
+      "folder": "assets/visual-art/drawing/",
+      "description": "",
+      "sections": [
+        {
+          "layout": "masonry",
+          "columns": 3,
+          "images": [
+            {
+              "file": "5-robotic-head-with-hand-tools.jpg",
+              "title": "Robotic Head with Hand Tools"
+            },
+            {
+              "file": "70495700946-83aa9598-6b7f-4e3b-aab0-e6970cdfe539.jpeg",
+              "title": "Universal Map"
+            },
+            {
+              "file": "e37f2d2a-1732-4937-ac4f-f3f05ccb2418.jpeg",
+              "title": "Rat Studies"
+            },
+            {
+              "file": "img-3794.jpeg",
+              "title": "Robot Conductor"
+            },
+            {
+              "file": "f0d4ef85-96f7-4f40-a725-df626d49de0e.jpeg",
+              "title": "Ibex Studies"
+            },
+            {
+              "file": "fc01c670-0a57-4ea1-92bb-0e18d86b9f47.jpg",
+              "title": "Meat Industry"
+            },
+            {
+              "file": "img-0690.jpeg",
+              "title": "Mi Alebrije"
+            },
+            {
+              "file": "img-0970.jpeg",
+              "title": "IMG 0970"
+            },
+            {
+              "file": "img-2181.jpeg",
+              "title": "Hold It Down"
+            },
+            {
+              "file": "3h-figure-drawing.jpg",
+              "title": "3H Figure Study"
+            },
+            {
+              "file": "horse-study.jpg",
+              "title": "Horse Study"
+            },
+            {
+              "file": "fb26bee4-e415-4c29-aa0b-12a6a691bac0.jpeg",
+              "title": "Chicken Studies"
+            },
+            {
+              "file": "img-3795.jpeg",
+              "title": "Fish Conductor"
+            },
+            {
+              "file": "img-4989.jpeg",
+              "title": "The Streets of Prague"
+            },
+            {
+              "file": "img-5003.jpeg",
+              "title": "Female 10 min Studies"
+            },
+            {
+              "file": "img-5082.jpeg",
+              "title": "Celestial"
+            },
+            {
+              "file": "img-5083.jpeg",
+              "title": "IMG 5083"
+            },
+            {
+              "file": "img-5175.jpeg",
+              "title": "IMG 5175"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital",
+      "title": "Digital Art",
+      "folder": "assets/visual-art/digital/",
+      "description": "",
+      "sections": [
+        {
+          "layout": "masonry",
+          "columns": 3,
+          "images": [
+            {
+              "file": "66b24cb1-fc6f-4ec9-aadf-58c7f1dd043b.jpg",
+              "title": "66B24CB1 FC6F 4EC9 AADF 58C7F1DD043B"
+            },
+            {
+              "file": "7e648a1c-f25c-43a3-a986-1b26044e4773.jpg",
+              "title": "7E648A1C F25C 43A3 A986 1B26044E4773"
+            },
+            {
+              "file": "img-0517.png",
+              "title": "Sebastian"
+            },
+            {
+              "file": "img-1040.jpg",
+              "title": "Amber Character Sheet"
+            },
+            {
+              "file": "untitled-artwork-1.png",
+              "title": "Untitled Artwork 1"
+            },
+            {
+              "file": "untitled-artwork-2.jpg",
+              "title": "Untitled Artwork 2"
+            },
+            {
+              "file": "untitled-artwork-3.jpg",
+              "title": "Untitled Artwork 3"
+            },
+            {
+              "file": "untitled-artwork-6-copy-2.png",
+              "title": "Mabel's Dragon"
+            },
+            {
+              "file": "untitled-artwork-6-copy-3.png",
+              "title": "You Like Fire!?"
+            },
+            {
+              "file": "untitled-artwork-6-copy-6.png",
+              "title": "Headache"
+            },
+            {
+              "file": "untitled-artwork-6-copy.png",
+              "title": "Boo!"
+            },
+            {
+              "file": "untitled-artwork-7.png",
+              "title": "Untitled Artwork 7"
+            },
+            {
+              "file": "untitled-artwork.jpg",
+              "title": "Untitled Artwork"
+            },
+            {
+              "file": "untitled-artwork.png",
+              "title": "Xavage Barracuda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graphic-design",
+      "title": "Graphic Design",
+      "folder": "assets/visual-art/graphic-design/",
+      "description": "",
+      "sections": [
+        {
+          "layout": "masonry",
+          "columns": 3,
+          "images": [
+            {
+              "file": "img-2679.jpeg",
+              "title": "Affiche Cover"
+            },
+            {
+              "file": "untitled-artwork-6-copy-4.png",
+              "title": "Spring Concert Poster"
+            },
+            {
+              "file": "untitled-artwork-6-copy-5.png",
+              "title": "Screenings Poster"
+            },
+            {
+              "file": "untitled-artwork-6-copy.png",
+              "title": "Cinema Brawl Poster"
+            },
+            {
+              "file": "untitled-artwork-6.png",
+              "title": "Prague Screening Poster"
+            },
+            {
+              "file": "untitled-artwork-7.png",
+              "title": "Pops Concert Poster"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

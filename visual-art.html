@@ -4,39 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Visual Art — Tomás Rodriguez</title>
+<meta name="description" content="Photography, painting, drawing, digital art and graphic design by Tomás Rodriguez.">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="visual-art">
+
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="header-inner">
     <a href="index.html" class="logo">Tomás Rodriguez</a>
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Main">
       <ul>
+        <li><a href="index.html">Animation &amp; VFX</a></li>
         <li><a href="films.html">Films</a></li>
         <li><a href="visual-art.html" aria-current="page">Visual Art</a></li>
+        <li><a href="research.html">Research</a></li>
         <li><a href="writing.html">Writing</a></li>
         <li><a href="about.html">About</a></li>
+        <li data-resume-holder><a href="assets/resume/resume.pdf" data-resume-link target="_blank" rel="noopener">Résumé</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
 
-  <div class="medium-tabs" role="tablist">
-    <button type="button" class="tab-btn" data-target="photography" role="tab" aria-selected="false">Photography</button>
-    <button type="button" class="tab-btn" data-target="painting" role="tab" aria-selected="false">Painting</button>
-    <button type="button" class="tab-btn is-active" data-target="drawing" role="tab" aria-selected="true">Drawing &amp; Illustration</button>
-    <button type="button" class="tab-btn" data-target="digital" role="tab" aria-selected="false">Digital Art</button>
-    <button type="button" class="tab-btn" data-target="graphic-design" role="tab" aria-selected="false">Graphic Design</button>
-  </div>
-
-  <div class="collage-grid" data-medium="photography" hidden></div>
-  <div class="collage-grid" data-medium="painting" hidden></div>
-  <div class="collage-grid is-active" data-medium="drawing"></div>
-  <div class="collage-grid" data-medium="digital" hidden></div>
-  <div class="collage-grid" data-medium="graphic-design" hidden></div>
+  <h1 class="sr-only">Visual Art</h1>
+  <div class="medium-tabs" id="collectionTabs" role="tablist" aria-label="Collections"></div>
+  <div id="collections"></div>
 
 </main>
 

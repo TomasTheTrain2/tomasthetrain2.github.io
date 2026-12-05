@@ -1,0 +1,39 @@
+{
+  "photo": "",
+  "photoAlt": "Portrait of Tomás Rodriguez",
+  "bio": [
+    "Tomás Rodriguez is an animator, visual effects artist and filmmaker studying Cinema and Media and Mathematics at Oberlin College.",
+    "His work spans 3D and hand-drawn character animation, creature animation and visual effects, cinematography and on-set lighting. His mathematical research looks at the geometry behind computer graphics, such as cube-to-sphere mapping for UV unwrapping and procedural texturing."
+  ],
+  "education": [
+    {
+      "school": "Oberlin College",
+      "detail": "Double major in Cinema and Media and Mathematics",
+      "years": "Expected 2027"
+    }
+  ],
+  "interests": [
+    "Animation",
+    "Visual effects",
+    "Filmmaking",
+    "Technical art"
+  ],
+  "tools": [
+    "Blender",
+    "Nomad Sculpt",
+    "ToonSquid",
+    "Krita",
+    "Procreate",
+    "DaVinci Resolve",
+    "Adobe Premiere Pro",
+    "Adobe Audition",
+    "Python",
+    "Unreal Engine (introductory)"
+  ],
+  "languages": [
+    "English",
+    "Spanish",
+    "French"
+  ],
+  "location": "Los Angeles, CA"
+}

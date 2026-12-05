@@ -1,38 +1,42 @@
 'use strict';
 
-// Local-only admin tool for managing the portfolio's content.
+// Local-only admin tool and preview server for the portfolio.
 //
-// Run with: node admin/server.js   ->  http://localhost:3000
+// Run with:  node admin/server.js
+//   Website preview:  http://localhost:3000/
+//   Admin tool:       http://localhost:3000/admin/
 //
-// Uses only Node's built-in modules (http, fs, path, crypto, child_process,
-// url) — no npm install required. This file (and everything under admin/)
-// is never executed by GitHub Pages: Pages only serves static files, so at
-// most the raw source of this script would be servable as inert text if a
-// visitor requested its URL directly. It stores no credentials — the
-// "Publish" button below shells out to the `git` binary and relies entirely
-// on whatever git/GitHub auth is already configured on this machine.
+// Uses only Node's built-in modules — no npm install required. GitHub Pages
+// never runs this file (it only serves static files), so the admin tool only
+// ever exists on your own computer. It stores no passwords: "Publish" just
+// runs `git` using whatever GitHub sign-in this computer already has.
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 
 const REPO_ROOT = path.join(__dirname, '..');
 const ASSETS_ROOT = path.join(REPO_ROOT, 'assets');
-const VISUAL_ART_ROOT = path.join(ASSETS_ROOT, 'visual-art');
-const DATA_FILE = path.join(REPO_ROOT, 'data', 'portfolio.json');
+const CONTENT_DIR = path.join(REPO_ROOT, 'content');
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const PREPARE_IMAGES = path.join(REPO_ROOT, 'tools', 'prepare-images.js');
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const HOST = '127.0.0.1';
-const MAX_UPLOAD_BYTES = 90 * 1024 * 1024; // keep uploads well under GitHub's 100MB hard file limit
+const MAX_UPLOAD_BYTES = 90 * 1024 * 1024; // GitHub refuses files over 100 MB
+
+// Content files the admin may read and write.
+const CONTENT_FILES = ['site', 'animation', 'projects', 'films', 'visual-art', 'research', 'writing', 'about'];
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.md': 'text/plain; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
@@ -43,12 +47,7 @@ const MIME_TYPES = {
   '.m4v': 'video/x-m4v',
   '.webm': 'video/webm',
   '.pdf': 'application/pdf',
-};
-
-const STATIC_ROUTES = {
-  '/': 'index.html',
-  '/admin.css': 'admin.css',
-  '/admin.js': 'admin.js',
+  '.ico': 'image/x-icon',
 };
 
 function mimeFor(filePath) {
@@ -56,9 +55,8 @@ function mimeFor(filePath) {
 }
 
 function sendJson(res, statusCode, payload) {
-  const body = JSON.stringify(payload);
-  res.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8' });
-  res.end(body);
+  res.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(payload));
 }
 
 function readBody(req, maxBytes) {
@@ -79,11 +77,14 @@ function readBody(req, maxBytes) {
   });
 }
 
+async function readJsonBody(req) {
+  const body = await readBody(req, 5 * 1024 * 1024);
+  return JSON.parse(body.toString('utf8') || '{}');
+}
+
 // ---------------------------------------------------------------------------
 // Minimal multipart/form-data parser (Node's http module doesn't parse this
-// itself, and we're not allowed to reach for an npm package like multer).
-// Operates entirely on Buffers so binary file data is never corrupted by a
-// string round-trip.
+// itself). Works on Buffers so binary file data is never corrupted.
 // ---------------------------------------------------------------------------
 function parseMultipart(buffer, contentType) {
   const boundaryMatch = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(contentType || '');
@@ -108,11 +109,9 @@ function parseMultipart(buffer, contentType) {
         const data = partBuf.slice(headerEnd + 4);
         const nameMatch = /name="([^"]*)"/i.exec(headerStr);
         const filenameMatch = /filename="([^"]*)"/i.exec(headerStr);
-        const typeMatch = /Content-Type:\s*(.+)/i.exec(headerStr);
         parts.push({
           name: nameMatch ? nameMatch[1] : null,
           filename: filenameMatch ? filenameMatch[1] : null,
-          contentType: typeMatch ? typeMatch[1].trim() : null,
           data,
         });
       }
@@ -128,14 +127,11 @@ function fieldValue(parts, name) {
 }
 
 // ---------------------------------------------------------------------------
-// Filename helpers (mirrors the rules used by the one-time import)
+// Paths and file names
 // ---------------------------------------------------------------------------
 function slugifyBase(name) {
-  const stripped = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-  const slug = stripped
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+  const stripped = name.normalize('NFKD').replace(/[̀-ͯ]/g, '');
+  const slug = stripped.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   return slug || 'file';
 }
 
@@ -151,40 +147,75 @@ function uniqueFilename(dir, originalName) {
   return candidate;
 }
 
-function targetDir(section, medium) {
-  if (section === 'films') return path.join(ASSETS_ROOT, 'films');
-  if (section === 'writing') return path.join(ASSETS_ROOT, 'writing');
-  if (section === 'visual-art') return path.join(VISUAL_ART_ROOT, medium || '');
-  return null;
+// Resolves a repo-relative folder like "assets/visual-art/photography/",
+// refusing anything outside assets/ (and the generated resized/ copies).
+function safeAssetDir(relDir) {
+  const resolved = path.resolve(REPO_ROOT, String(relDir || ''));
+  const inAssets = resolved === ASSETS_ROOT || resolved.startsWith(ASSETS_ROOT + path.sep);
+  const inResized = resolved.startsWith(path.join(ASSETS_ROOT, 'resized'));
+  return inAssets && !inResized ? resolved : null;
 }
 
-function listMediums() {
-  if (!fs.existsSync(VISUAL_ART_ROOT)) return [];
-  return fs.readdirSync(VISUAL_ART_ROOT, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
+function toRepoPath(abs) {
+  return path.relative(REPO_ROOT, abs).split(path.sep).join('/');
+}
+
+function listAssetFolders() {
+  const out = [];
+  function walk(dir, depth) {
+    if (depth > 3) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name === 'resized') continue;
+      const full = path.join(dir, entry.name);
+      out.push(toRepoPath(full) + '/');
+      walk(full, depth + 1);
+    }
+  }
+  if (fs.existsSync(ASSETS_ROOT)) walk(ASSETS_ROOT, 0);
+  return out.sort();
+}
+
+function listFiles(relDir) {
+  const dir = safeAssetDir(relDir);
+  if (!dir || !fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isFile() && !e.name.startsWith('.'))
+    .map((e) => e.name)
     .sort();
 }
 
-// ---------------------------------------------------------------------------
-// data/portfolio.json read/write
-// ---------------------------------------------------------------------------
-function readEntries() {
-  if (!fs.existsSync(DATA_FILE)) return [];
-  const raw = fs.readFileSync(DATA_FILE, 'utf8');
-  return raw.trim() ? JSON.parse(raw) : [];
-}
-
-function writeEntries(entries) {
-  fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-  fs.writeFileSync(DATA_FILE, JSON.stringify(entries, null, 2) + '\n', 'utf8');
+function prepareImages(onlyPaths = []) {
+  const r = spawnSync(process.execPath, [PREPARE_IMAGES, ...onlyPaths], { cwd: REPO_ROOT, encoding: 'utf8' });
+  return { ok: r.status === 0, output: (r.stdout || '') + (r.stderr || '') };
 }
 
 // ---------------------------------------------------------------------------
-// Route handlers
+// API
 // ---------------------------------------------------------------------------
-function handleGetEntries(req, res) {
-  sendJson(res, 200, { entries: readEntries(), mediums: listMediums() });
+function handleGetContent(res, name) {
+  if (!CONTENT_FILES.includes(name)) return sendJson(res, 404, { ok: false, error: 'Unknown content file' });
+  const file = path.join(CONTENT_DIR, `${name}.json`);
+  try {
+    const text = fs.readFileSync(file, 'utf8');
+    sendJson(res, 200, { ok: true, name, text, data: JSON.parse(text) });
+  } catch (err) {
+    sendJson(res, 500, { ok: false, error: err.message });
+  }
+}
+
+async function handlePutContent(req, res, name) {
+  if (!CONTENT_FILES.includes(name)) return sendJson(res, 404, { ok: false, error: 'Unknown content file' });
+  let data;
+  try {
+    const payload = await readJsonBody(req);
+    data = typeof payload.text === 'string' ? JSON.parse(payload.text) : payload.data;
+    if (data == null || typeof data !== 'object') throw new Error('Content must be a JSON object');
+  } catch (err) {
+    return sendJson(res, 400, { ok: false, error: `Not saved — this isn't valid JSON: ${err.message}` });
+  }
+  const file = path.join(CONTENT_DIR, `${name}.json`);
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
+  sendJson(res, 200, { ok: true });
 }
 
 async function handleUpload(req, res) {
@@ -200,129 +231,33 @@ async function handleUpload(req, res) {
     return sendJson(res, err.statusCode || 500, {
       ok: false,
       error: err.statusCode === 413
-        ? `File exceeds the ${MAX_UPLOAD_BYTES / (1024 * 1024)}MB upload limit`
+        ? `File is bigger than ${MAX_UPLOAD_BYTES / (1024 * 1024)} MB — host big videos on Vimeo or YouTube instead`
         : 'Failed to read upload',
     });
   }
 
   const parts = parseMultipart(body, contentType);
-  const filePart = parts.find((p) => p.name === 'file' && p.filename);
-  if (!filePart || !filePart.data.length) {
-    return sendJson(res, 400, { ok: false, error: 'No file provided' });
-  }
+  const files = parts.filter((p) => p.name === 'file' && p.filename && p.data.length);
+  if (!files.length) return sendJson(res, 400, { ok: false, error: 'No file provided' });
 
-  const section = fieldValue(parts, 'section');
-  const medium = fieldValue(parts, 'medium') || null;
-  const title = fieldValue(parts, 'title').trim();
-  const description = fieldValue(parts, 'description').trim();
+  const dir = safeAssetDir(fieldValue(parts, 'folder'));
+  if (!dir) return sendJson(res, 400, { ok: false, error: 'Files can only be uploaded into the assets/ folder' });
 
-  if (!['films', 'visual-art', 'writing'].includes(section)) {
-    return sendJson(res, 400, { ok: false, error: 'Invalid section' });
-  }
-  if (section === 'visual-art' && !listMediums().includes(medium)) {
-    return sendJson(res, 400, { ok: false, error: 'Invalid or missing medium' });
-  }
-  if (!title) {
-    return sendJson(res, 400, { ok: false, error: 'Title is required' });
-  }
-
-  const dir = targetDir(section, medium);
+  // "replace" keeps a fixed name, e.g. assets/resume/resume.pdf
+  const replaceName = path.basename(fieldValue(parts, 'replaceName') || '');
   fs.mkdirSync(dir, { recursive: true });
-  const filename = uniqueFilename(dir, filePart.filename);
-  const destPath = path.join(dir, filename);
-  fs.writeFileSync(destPath, filePart.data);
 
-  const entries = readEntries();
-  const groupMedium = section === 'visual-art' ? medium : null;
-  const groupOrders = entries
-    .filter((e) => e.section === section && e.medium === groupMedium)
-    .map((e) => e.order ?? 0);
-  const nextOrder = groupOrders.length ? Math.max(...groupOrders) + 1 : 0;
+  const saved = files.map((f) => {
+    const name = replaceName || uniqueFilename(dir, f.filename);
+    const dest = path.join(dir, name);
+    fs.writeFileSync(dest, f.data);
+    return { file: toRepoPath(dest), name };
+  });
 
-  const entry = {
-    id: crypto.randomUUID(),
-    title,
-    section,
-    medium: groupMedium,
-    description,
-    year: '',
-    file: path.relative(REPO_ROOT, destPath).split(path.sep).join('/'),
-    order: nextOrder,
-  };
+  const images = saved.filter((s) => /\.(jpe?g|png|webp|tiff?|heic)$/i.test(s.name)).map((s) => path.join(REPO_ROOT, s.file));
+  const prep = images.length ? prepareImages(images) : null;
 
-  entries.push(entry);
-  writeEntries(entries);
-
-  sendJson(res, 200, { ok: true, entry });
-}
-
-async function handleUpdateEntry(req, res, id) {
-  let body;
-  try {
-    body = await readBody(req, 1024 * 1024);
-  } catch (err) {
-    return sendJson(res, err.statusCode || 500, { ok: false, error: 'Failed to read request body' });
-  }
-
-  let payload;
-  try {
-    payload = JSON.parse(body.toString('utf8') || '{}');
-  } catch (err) {
-    return sendJson(res, 400, { ok: false, error: 'Invalid JSON body' });
-  }
-
-  const entries = readEntries();
-  const index = entries.findIndex((e) => e.id === id);
-  if (index === -1) {
-    return sendJson(res, 404, { ok: false, error: 'Entry not found' });
-  }
-
-  const entry = entries[index];
-  const prevSection = entry.section;
-  const prevMedium = entry.medium;
-
-  if (typeof payload.title === 'string') entry.title = payload.title.trim();
-  if (typeof payload.description === 'string') entry.description = payload.description.trim();
-  if (typeof payload.section === 'string' && ['films', 'visual-art', 'writing'].includes(payload.section)) {
-    entry.section = payload.section;
-    if (entry.section !== 'visual-art') entry.medium = null;
-  }
-  if (typeof payload.medium === 'string' && entry.section === 'visual-art') {
-    entry.medium = payload.medium;
-  }
-  if (typeof payload.order === 'number' && Number.isFinite(payload.order)) {
-    entry.order = payload.order;
-  }
-
-  // Keep the file's location on disk in sync with its catalog grouping —
-  // otherwise a re-sectioned entry ends up pointing at a file still sitting
-  // in its old section/medium's folder.
-  if ((entry.section !== prevSection || entry.medium !== prevMedium)
-    && (entry.section !== 'visual-art' || entry.medium)) {
-    const newDir = targetDir(entry.section, entry.medium);
-    const oldPath = path.join(REPO_ROOT, entry.file);
-    if (newDir && fs.existsSync(oldPath) && path.resolve(path.dirname(oldPath)) !== path.resolve(newDir)) {
-      fs.mkdirSync(newDir, { recursive: true });
-      const filename = uniqueFilename(newDir, path.basename(oldPath));
-      const newPath = path.join(newDir, filename);
-      fs.renameSync(oldPath, newPath);
-      entry.file = path.relative(REPO_ROOT, newPath).split(path.sep).join('/');
-    }
-  }
-
-  entries[index] = entry;
-  writeEntries(entries);
-  sendJson(res, 200, { ok: true, entry });
-}
-
-function handleDeleteEntry(req, res, id) {
-  const entries = readEntries();
-  const next = entries.filter((e) => e.id !== id);
-  if (next.length === entries.length) {
-    return sendJson(res, 404, { ok: false, error: 'Entry not found' });
-  }
-  writeEntries(next);
-  sendJson(res, 200, { ok: true });
+  sendJson(res, 200, { ok: true, saved, prepare: prep });
 }
 
 function runGit(args) {
@@ -336,106 +271,106 @@ function runGit(args) {
 }
 
 async function handlePublish(req, res) {
-  let body;
-  try {
-    body = await readBody(req, 1024 * 1024);
-  } catch (err) {
-    return sendJson(res, err.statusCode || 500, { ok: false, error: 'Failed to read request body' });
-  }
-
   let payload = {};
-  try {
-    payload = JSON.parse(body.toString('utf8') || '{}');
-  } catch (err) {
-    // ignore, treated as not confirmed below
-  }
-
+  try { payload = await readJsonBody(req); } catch (err) { /* treated as not confirmed */ }
   if (payload.confirmed !== true) {
     return sendJson(res, 400, { ok: false, error: 'Publish requires confirmation' });
   }
 
   const steps = [];
+  const prep = prepareImages();
+  steps.push({ command: 'node tools/prepare-images.js', ok: prep.ok, stdout: prep.output, stderr: '' });
 
   const addResult = runGit(['add', '-A']);
   steps.push(addResult);
   if (!addResult.ok) return sendJson(res, 500, { ok: false, steps });
 
-  const commitResult = runGit(['commit', '-m', 'Update portfolio content']);
+  const message = (payload.message || '').trim() || 'Update portfolio content';
+  const commitResult = runGit(['commit', '-m', message]);
   const nothingToCommit = /nothing to commit/i.test(commitResult.stdout + commitResult.stderr);
   if (nothingToCommit) commitResult.note = 'No new changes to commit.';
   steps.push(commitResult);
   if (!commitResult.ok && !nothingToCommit) return sendJson(res, 500, { ok: false, steps });
 
-  if (!nothingToCommit) {
-    const pushResult = runGit(['push']);
-    steps.push(pushResult);
-    if (!pushResult.ok) return sendJson(res, 500, { ok: false, steps });
-  }
+  const pushResult = runGit(['push']);
+  steps.push(pushResult);
+  if (!pushResult.ok) return sendJson(res, 500, { ok: false, steps });
 
   sendJson(res, 200, { ok: true, steps });
 }
 
-function serveStaticFile(res, relativePath) {
-  const filePath = path.join(PUBLIC_DIR, relativePath);
-  fs.readFile(filePath, (err, data) => {
-    if (err) {
+function handleStatus(res) {
+  const r = runGit(['status', '--short']);
+  sendJson(res, 200, { ok: r.ok, changes: r.stdout.split('\n').filter(Boolean) });
+}
+
+// ---------------------------------------------------------------------------
+// Static files: the site itself (for previewing) and the admin pages.
+// ---------------------------------------------------------------------------
+function serveFile(res, filePath) {
+  fs.stat(filePath, (err, stat) => {
+    if (err || !stat.isFile()) {
       res.writeHead(404, { 'Content-Type': 'text/plain' });
       res.end('Not found');
       return;
     }
-    res.writeHead(200, { 'Content-Type': mimeFor(filePath) });
-    res.end(data);
+    res.writeHead(200, {
+      'Content-Type': mimeFor(filePath),
+      'Content-Length': stat.size,
+      'Cache-Control': 'no-cache',
+    });
+    fs.createReadStream(filePath).pipe(res);
   });
 }
 
-function serveAsset(res, urlPath) {
-  const relPath = decodeURIComponent(urlPath.replace(/^\/assets\//, ''));
-  const resolved = path.join(ASSETS_ROOT, relPath);
-  if (!resolved.startsWith(ASSETS_ROOT + path.sep)) {
+function serveStatic(req, res, urlPath) {
+  let rel = decodeURIComponent(urlPath);
+  let base = REPO_ROOT;
+
+  if (rel === '/admin' || rel === '/admin/') rel = '/admin/index.html';
+  if (rel.startsWith('/admin/')) {
+    base = PUBLIC_DIR;
+    rel = rel.slice('/admin'.length);
+  } else if (rel.endsWith('/')) {
+    rel += 'index.html';
+  }
+
+  const resolved = path.resolve(base, '.' + rel);
+  const inside = resolved === base || resolved.startsWith(base + path.sep);
+  const hiddenPart = rel.split('/').some((seg) => seg.startsWith('.'));
+  if (!inside || hiddenPart) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end('Forbidden');
     return;
   }
-  fs.readFile(resolved, (err, data) => {
-    if (err) {
-      res.writeHead(404, { 'Content-Type': 'text/plain' });
-      res.end('Not found');
-      return;
-    }
-    res.writeHead(200, { 'Content-Type': mimeFor(resolved) });
-    res.end(data);
-  });
+  serveFile(res, resolved);
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   const [urlPath] = req.url.split('?');
 
-  if (req.method === 'GET' && STATIC_ROUTES[urlPath]) {
-    return serveStaticFile(res, STATIC_ROUTES[urlPath]);
-  }
+  try {
+    if (urlPath === '/api/folders' && req.method === 'GET') return sendJson(res, 200, { ok: true, folders: listAssetFolders() });
+    if (urlPath === '/api/status' && req.method === 'GET') return handleStatus(res);
+    if (urlPath === '/api/files' && req.method === 'GET') {
+      const folder = new URL(req.url, 'http://localhost').searchParams.get('folder') || '';
+      return sendJson(res, 200, { ok: true, files: listFiles(folder) });
+    }
+    if (urlPath === '/api/upload' && req.method === 'POST') return await handleUpload(req, res);
+    if (urlPath === '/api/prepare-images' && req.method === 'POST') {
+      const r = prepareImages();
+      return sendJson(res, r.ok ? 200 : 500, r);
+    }
+    if (urlPath === '/api/publish' && req.method === 'POST') return await handlePublish(req, res);
 
-  if (req.method === 'GET' && urlPath.startsWith('/assets/')) {
-    return serveAsset(res, urlPath);
-  }
+    const contentMatch = /^\/api\/content\/([\w-]+)$/.exec(urlPath);
+    if (contentMatch && req.method === 'GET') return handleGetContent(res, contentMatch[1]);
+    if (contentMatch && req.method === 'PUT') return await handlePutContent(req, res, contentMatch[1]);
 
-  if (req.method === 'GET' && urlPath === '/api/entries') {
-    return handleGetEntries(req, res);
-  }
-
-  if (req.method === 'POST' && urlPath === '/api/upload') {
-    return handleUpload(req, res);
-  }
-
-  const entryMatch = /^\/api\/entries\/([^/]+)$/.exec(urlPath);
-  if (entryMatch && req.method === 'PUT') {
-    return handleUpdateEntry(req, res, decodeURIComponent(entryMatch[1]));
-  }
-  if (entryMatch && req.method === 'DELETE') {
-    return handleDeleteEntry(req, res, decodeURIComponent(entryMatch[1]));
-  }
-
-  if (req.method === 'POST' && urlPath === '/api/publish') {
-    return handlePublish(req, res);
+    if (req.method === 'GET' || req.method === 'HEAD') return serveStatic(req, res, urlPath);
+  } catch (err) {
+    console.error(err);
+    return sendJson(res, 500, { ok: false, error: err.message });
   }
 
   res.writeHead(404, { 'Content-Type': 'text/plain' });
@@ -443,6 +378,9 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Portfolio admin running at http://localhost:${PORT}`);
-  console.log(`Repo root: ${REPO_ROOT}`);
+  console.log('');
+  console.log(`  Website preview:  http://localhost:${PORT}/`);
+  console.log(`  Admin tool:       http://localhost:${PORT}/admin/`);
+  console.log('');
+  console.log('  Press Ctrl+C to stop.');
 });

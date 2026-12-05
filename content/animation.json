@@ -1,0 +1,16 @@
+{
+  "reel": {
+    "video": "",
+    "thumbnail": "",
+    "title": "Demo Reel",
+    "caption": ""
+  },
+  "showFilters": true,
+  "perRow": 2,
+  "projects": [
+    "rot",
+    "see-you-soon-i-hope",
+    "a-brilliant-idea"
+  ],
+  "rows": []
+}

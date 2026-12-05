@@ -1,0 +1,58 @@
+{
+  "intro": "",
+  "papers": [
+    {
+      "id": "tilings-of-3d-surfaces",
+      "title": "Tilings of 3D Surfaces",
+      "date": "April 2025",
+      "authors": [
+        "Tomás Rodriguez"
+      ],
+      "description": "An investigation of cube-to-sphere mapping techniques, geometric distortion, UV unwrapping, procedural texturing and applications in computer graphics.",
+      "pdf": "assets/research/tilings-of-3d-surfaces/tilings-of-3d-surfaces.pdf",
+      "code": "",
+      "links": [],
+      "figures": [
+        {
+          "layout": "rows",
+          "rows": [
+            [
+              {
+                "file": "assets/research/tilings-of-3d-surfaces/fig7-distortion-graphs.jpg",
+                "caption": "Distortion graphs of warping methods"
+              },
+              {
+                "file": "assets/research/tilings-of-3d-surfaces/fig5-voronoi-textures.jpg",
+                "caption": "Voronoi texture, without and with visible seams"
+              }
+            ],
+            [
+              {
+                "file": "assets/research/tilings-of-3d-surfaces/fig6-rock-texture-steps.jpg",
+                "caption": "Stylized rock texture steps"
+              },
+              {
+                "file": "assets/research/tilings-of-3d-surfaces/fig3-square-circle-divisions.jpg",
+                "caption": "Even divisions on the square (left) and on the circle (right)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sudoku-groebner-basis",
+      "title": "Solving Sudoku Through Gröbner Basis",
+      "date": "December 2024",
+      "authors": [
+        "Tomás Rodriguez",
+        "Sicily Xiao"
+      ],
+      "description": "A co-authored study comparing algebraic methods for representing and solving Sudoku using polynomial systems and evaluating computational efficiency.",
+      "pdf": "assets/research/sudoku-groebner-basis/solving-sudoku-through-groebner-basis.pdf",
+      "code": "",
+      "links": [],
+      "figures": []
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "projects": [
+    {
+      "id": "see-you-soon-i-hope",
+      "title": "See You Soon, I Hope!",
+      "folder": "assets/animation/see-you-soon-i-hope/",
+      "year": "2026–2027",
+      "runtime": "8 min",
+      "status": "In progress",
+      "role": "Director and Lead Animator",
+      "categories": [
+        "Character Animation",
+        "2D Animation"
+      ],
+      "description": "An eight-minute animated short made up of three narrative vignettes. I am directing the film and overseeing a collaborative animation production, developing a hybrid 2D/3D pipeline that combines hand-drawn character animation, Blender-based environments and digital painting.",
+      "thumbnail": "",
+      "video": "",
+      "watchUrl": "",
+      "software": [
+        "Blender"
+      ],
+      "responsibilities": [
+        "Direction",
+        "Hand-drawn character animation",
+        "Production pipeline (hybrid 2D/3D)"
+      ],
+      "credits": [],
+      "links": [],
+      "sections": []
+    },
+    {
+      "id": "rot",
+      "title": "ROT",
+      "folder": "assets/animation/rot/",
+      "year": "2026",
+      "runtime": "12 min",
+      "status": "",
+      "role": "VFX Supervisor and Animator",
+      "categories": [
+        "Visual Effects",
+        "Creature Animation"
+      ],
+      "description": "A 12-minute narrative film. I created the CG creature animation and visual effects.",
+      "thumbnail": "",
+      "video": "https://vimeo.com/1203599536/4dbcb6400f",
+      "watchUrl": "",
+      "software": [
+        "Blender",
+        "Nomad Sculpt"
+      ],
+      "responsibilities": [
+        "CG creature animation",
+        "Visual effects"
+      ],
+      "credits": [],
+      "links": [],
+      "sections": []
+    },
+    {
+      "id": "just-kids",
+      "title": "JUST KIDS",
+      "folder": "assets/films/just-kids/",
+      "year": "",
+      "runtime": "",
+      "status": "",
+      "role": "Director of Photography and Sound Mixer",
+      "categories": [],
+      "description": "",
+      "thumbnail": "",
+      "video": "",
+      "watchUrl": "",
+      "software": [],
+      "responsibilities": [],
+      "credits": [],
+      "links": [],
+      "sections": []
+    },
+    {
+      "id": "spring-cleaning",
+      "title": "Spring Cleaning",
+      "folder": "assets/films/spring-cleaning/",
+      "year": "2025",
+      "runtime": "",
+      "status": "",
+      "role": "Gaffer",
+      "categories": [],
+      "description": "",
+      "thumbnail": "",
+      "video": "",
+      "watchUrl": "",
+      "software": [],
+      "responsibilities": [],
+      "credits": [],
+      "links": [],
+      "sections": []
+    },
+    {
+      "id": "and-theyre-winning",
+      "title": "And They're Winning",
+      "folder": "assets/films/and-theyre-winning/",
+      "year": "2025",
+      "runtime": "",
+      "status": "",
+      "role": "Director of Photography",
+      "categories": [],
+      "description": "",
+      "thumbnail": "",
+      "video": "https://vimeo.com/1110138991",
+      "watchUrl": "",
+      "software": [],
+      "responsibilities": [],
+      "credits": [],
+      "links": [],
+      "sections": []
+    },
+    {
+      "id": "a-brilliant-idea",
+      "title": "A Brilliant Idea",
+      "folder": "assets/animation/a-brilliant-idea/",
+      "year": "2024",
+      "runtime": "",
+      "status": "",
+      "role": "Independent Filmmaker and Animator",
+      "categories": [
+        "Animation"
+      ],
+      "description": "",
+      "thumbnail": "",
+      "video": "https://vimeo.com/1252853255",
+      "watchUrl": "",
+      "software": [],
+      "responsibilities": [],
+      "credits": [],
+      "links": [],
+      "sections": []
+    },
+    {
+      "id": "dia-de-los-muertos",
+      "title": "Día De Los Muertos",
+      "folder": "assets/films/",
+      "year": "",
+      "runtime": "",
+      "status": "",
+      "role": "",
+      "categories": [],
+      "description": "",
+      "thumbnail": "assets/films/dia-de-los-muertos-still.jpg",
+      "video": "assets/films/dia-de-los-muertos-copy.mp4",
+      "watchUrl": "",
+      "software": [],
+      "responsibilities": [],
+      "credits": [],
+      "links": [],
+      "sections": []
+    }
+  ]
+}

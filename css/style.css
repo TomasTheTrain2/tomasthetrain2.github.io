@@ -9,13 +9,16 @@
 
   --hairline: rgba(0, 0, 0, 0.08); /* subtle dividers, used sparingly */
   --scrim:    rgba(10, 10, 10, 0.92); /* lightbox overlay, stays dark regardless of page theme */
+  --placeholder: #efefed; /* behind images while they load */
 
   /* lightbox text sits on the dark scrim, independent of the light page theme */
   --lightbox-ink:    #f2f2ef;
   --lightbox-muted:  #b3b3ae;
   --lightbox-accent: #9db3bd;
 
-  --max-width: 1200px;
+  --max-width: 1200px;     /* text and lists */
+  --gallery-max: 1440px;   /* image galleries (keep in sync with js/main.js) */
+  --g-gap: 1rem;           /* space between images in galleries */
 }
 
 /* ==========================================================================
@@ -36,6 +39,13 @@ body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
 }
 
 img {
@@ -58,14 +68,62 @@ ul {
   padding: 0;
 }
 
-h1, h2, h3, p {
+h1, h2, h3, p, dl, dd, figure {
   margin: 0;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .wrap {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY HELPERS
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 50;
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  font-size: 0.85rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.text-link {
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.15s ease;
+}
+
+.text-link:hover {
+  color: var(--accent);
 }
 
 /* ==========================================================================
@@ -106,7 +164,7 @@ h1, h2, h3, p {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 0.4rem 1.5rem;
 }
 
 .main-nav a {
@@ -124,57 +182,6 @@ h1, h2, h3, p {
 .main-nav a[aria-current="page"] {
   color: var(--ink);
   border-bottom-color: var(--accent);
-}
-
-/* ==========================================================================
-   HOMEPAGE COLLAGE — full-bleed, fills the viewport below the nav.
-   js/main.js computes each row's height and each tile's width from the
-   picked images' real aspect ratios (a justified-gallery layout), so tiles
-   are never cropped; this stylesheet just lays out whatever it builds.
-   ========================================================================== */
-.home-collage {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  background: var(--paper);
-}
-
-.collage-row {
-  display: flex;
-  width: 100%;
-  justify-content: center;
-}
-
-.home-collage .home-tile {
-  display: block;
-  flex: 0 0 auto;
-  margin: 0;
-}
-
-.home-collage .home-tile img,
-.home-collage .home-tile video {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-}
-
-/* Below the narrow breakpoint js/main.js renders a single stacked column
-   instead of justified rows — tiles keep their natural aspect ratio at
-   full width, and the section is allowed to scroll like normal content. */
-.home-collage.home-collage-narrow {
-  display: block;
-}
-
-.home-collage.home-collage-narrow .home-tile {
-  width: 100%;
-}
-
-.home-collage.home-collage-narrow .home-tile img,
-.home-collage.home-collage-narrow .home-tile video {
-  width: 100%;
-  height: auto;
-  object-fit: initial;
 }
 
 /* ==========================================================================
@@ -199,7 +206,116 @@ h1, h2, h3, p {
 }
 
 /* ==========================================================================
-   MEDIUM TABS (visual-art.html) — plain text, underline only
+   HOMEPAGE — intro, reel, selected projects
+   ========================================================================== */
+.intro {
+  padding: clamp(1.75rem, 5vw, 3rem) 1.5rem clamp(1.25rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.intro h1 {
+  font-size: clamp(1.6rem, 4.5vw, 2.25rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.intro p {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.reel {
+  max-width: var(--gallery-max);
+  margin: 0 auto;
+  padding: 0 1.5rem clamp(2rem, 5vw, 3.5rem);
+}
+
+.reel .video {
+  max-height: 82vh;
+  margin: 0 auto;
+}
+
+.reel-caption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.work {
+  max-width: var(--gallery-max);
+  margin: 0 auto;
+  padding: 0 1.5rem clamp(3rem, 6vw, 5rem);
+}
+
+.work > .filters {
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.list-heading {
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 1rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.project-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.project-list a {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 400;
+  transition: color 0.15s ease;
+}
+
+.project-list a:hover {
+  color: var(--accent);
+}
+
+.project-list-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.project-caption .g-title {
+  color: var(--ink);
+  transition: color 0.15s ease;
+}
+
+.project-tile:hover .g-title,
+.project-caption .g-title:hover {
+  color: var(--accent);
+}
+
+.project-tile .g-media:hover .g-img {
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   TABS (Visual Art collections, homepage filters) — plain text, underline only
    ========================================================================== */
 .medium-tabs {
   max-width: var(--max-width);
@@ -208,7 +324,7 @@ h1, h2, h3, p {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2rem;
+  gap: 0.5rem 2rem;
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -236,92 +352,533 @@ h1, h2, h3, p {
 }
 
 /* ==========================================================================
-   COLLAGE / MASONRY GRID (films / visual-art)
+   GALLERIES — rows, masonry, grid and stack layouts (see README)
    ========================================================================== */
-.collage-grid {
-  max-width: var(--max-width);
+.collection {
+  max-width: var(--gallery-max);
   margin: 0 auto;
   padding: clamp(2.5rem, 5vw, 4rem) 1.5rem clamp(3rem, 6vw, 5rem);
-  columns: 3 310px;
-  column-gap: 1rem;
 }
 
-.collage-grid[hidden] {
-  display: none;
+.collection-intro {
+  max-width: 60ch;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.95rem;
 }
 
-.collage-item {
+.g-section + .g-section {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.g-section-head {
+  max-width: 60ch;
+  margin-bottom: 1.5rem;
+}
+
+.g-section-head h2 {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.g-section-head p {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.g-rows,
+.g-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-gap);
+}
+
+.g-stack {
+  margin: 0 auto;
+  gap: calc(var(--g-gap) * 2.5);
+}
+
+.g-row {
+  display: flex;
+  gap: var(--g-gap);
+  width: 100%;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.g-row.align-center { align-items: center; }
+.g-row.align-end,
+.g-row.align-bottom { align-items: flex-end; }
+
+.g-item {
+  min-width: 0;
+}
+
+.g-media {
   display: block;
   width: 100%;
-  break-inside: avoid;
-  margin: 0 0 1rem;
   padding: 0;
   border: none;
   background: none;
   color: inherit;
   font: inherit;
   cursor: pointer;
-  position: relative;
-  overflow: hidden;
   text-align: left;
 }
 
-.collage-item:focus-visible {
+a.g-media {
+  cursor: pointer;
+}
+
+.g-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--placeholder);
+}
+
+.g-frame .g-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.g-frame.is-cropped .g-img,
+.g-frame video.g-img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.g-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.g-title {
+  color: var(--ink);
+}
+
+.g-cap {
+  color: var(--muted);
+}
+
+/* Masonry: columns are built by js/main.js so the order stays left-to-right */
+.g-masonry {
+  display: flex;
+  gap: var(--g-gap);
+  align-items: flex-start;
+}
+
+.g-masonry .m-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-gap);
+}
+
+.g-masonry + .g-rows,
+.g-rows + .g-masonry {
+  margin-top: var(--g-gap);
+}
+
+.g-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--g-cols, 3), minmax(0, 1fr));
+  gap: var(--g-gap);
+  align-items: start;
+}
+
+/* ==========================================================================
+   VIDEO — responsive Vimeo / YouTube / local video
+   ========================================================================== */
+.video {
+  position: relative;
+  width: 100%;
+  background: #111;
+  overflow: hidden;
+}
+
+.video iframe,
+.video video,
+.video-facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video video {
+  object-fit: contain;
+  background: #111;
+}
+
+.video-facade {
+  display: block;
+  padding: 0;
+  cursor: pointer;
+  background: #1a1a1a;
+}
+
+.video-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4rem;
+  height: 4rem;
+  margin: -2rem 0 0 -2rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  transition: background 0.15s ease;
+}
+
+.play-icon::after {
+  content: "";
+  position: absolute;
+  left: 52%;
+  top: 50%;
+  transform: translate(-40%, -50%);
+  border-style: solid;
+  border-width: 0.65rem 0 0.65rem 1.05rem;
+  border-color: transparent transparent transparent #fff;
+}
+
+.video-facade:hover .play-icon,
+.video-facade:focus-visible .play-icon {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.video-alt {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.video-alt a:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   FILMS PAGE
+   ========================================================================== */
+.film-list {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) 1.5rem clamp(3rem, 6vw, 5rem);
+}
+
+.film-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.film-entry:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.film-entry.no-still {
+  padding: 1.5rem 0;
+}
+
+.film-info h2 {
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 400;
+}
+
+.film-info h2 a:hover {
+  color: var(--accent);
+}
+
+.film-meta {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.film-role {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.film-text {
+  margin-top: 0.75rem;
+  max-width: 55ch;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.film-links {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+}
+
+.film-links a {
+  border-bottom: 1px solid var(--accent);
+}
+
+.film-links a:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   PROJECT PAGE (project.html?id=…)
+   ========================================================================== */
+.project {
+  max-width: var(--gallery-max);
+  margin: 0 auto;
+  padding: 0 1.5rem clamp(3rem, 6vw, 5rem);
+}
+
+.project-head {
+  padding: clamp(2rem, 6vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+}
+
+.project-head h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.project-meta {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.project-video {
+  max-width: 1200px;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+}
+
+.project-body {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.5rem, 3vw, 2rem) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.project-body.facts-only {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 60ch;
+}
+
+.project-text {
+  max-width: 62ch;
+}
+
+.project-text p + p {
+  margin-top: 1rem;
+}
+
+.project-facts,
+.project-credits dl,
+.about-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-size: 0.9rem;
+}
+
+.project-facts dt,
+.project-credits dt,
+.about-details dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project-facts dd,
+.about-details dd {
+  margin-top: 0.15rem;
+}
+
+.project-links {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+.project-links a,
+.research-links a {
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.15s ease;
+}
+
+.project-links a:hover,
+.research-links a:hover {
+  color: var(--accent);
+}
+
+.project-sections .g-section {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.project-credits {
+  max-width: var(--max-width);
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.project-credits h2 {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.project-credits dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem 2rem;
+}
+
+/* Before / after slider */
+.compare-figure + .compare-figure {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.compare {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--placeholder);
+}
+
+.compare .compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare-before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.compare::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 1px;
+  background: rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.compare:focus-within {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Masonry tiles show the image/video at its natural aspect ratio (this is
-   what creates the varied-height collage look) rather than cropping it. */
-.collage-item img,
-.collage-item video {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.collage-caption {
+.compare-label {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 75%;
-  bottom: 0;
+  bottom: 0.75rem;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.compare-label.is-before { left: 0.75rem; }
+.compare-label.is-after { right: 0.75rem; }
+
+/* ==========================================================================
+   RESEARCH PAGE
+   ========================================================================== */
+.research-list {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) 1.5rem clamp(3rem, 6vw, 5rem);
+}
+
+.research-entry {
+  padding: clamp(2rem, 4vw, 3rem) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.research-entry:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.research-entry h2 {
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 400;
+}
+
+.research-entry .entry-meta {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.research-text {
+  margin-top: 0.9rem;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.research-links {
+  margin-top: 1rem;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 1rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.collage-item:hover .collage-caption,
-.collage-item:focus-visible .collage-caption {
-  opacity: 1;
-}
-
-.collage-caption .cap-title {
-  display: block;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
   font-size: 0.9rem;
-  color: #f5f5f3;
 }
 
-.collage-caption .cap-meta {
-  display: block;
-  margin-top: 0.2rem;
-  font-size: 0.78rem;
-  color: #d8d8d4;
-}
-
-@media (max-width: 700px) {
-  .collage-grid {
-    columns: 2 210px;
-    column-gap: 0.75rem;
-  }
-
-  .collage-item {
-    margin-bottom: 0.75rem;
-  }
+.research-video,
+.research-figures:not(:empty) {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 /* ==========================================================================
@@ -334,10 +891,6 @@ h1, h2, h3, p {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.lightbox[hidden] {
-  display: none;
 }
 
 .lightbox-scrim {
@@ -359,7 +912,7 @@ h1, h2, h3, p {
 
 .lightbox-media {
   max-width: 88vw;
-  max-height: 74vh;
+  max-height: 78vh;
   width: auto;
   height: auto;
 }
@@ -367,7 +920,7 @@ h1, h2, h3, p {
 .lightbox-media img,
 .lightbox-media video {
   max-width: 88vw;
-  max-height: 74vh;
+  max-height: 78vh;
   width: auto;
   height: auto;
   display: block;
@@ -410,6 +963,10 @@ h1, h2, h3, p {
 .lightbox-prev:hover,
 .lightbox-next:hover {
   color: var(--lightbox-accent);
+}
+
+.lightbox :focus-visible {
+  outline-color: var(--lightbox-accent);
 }
 
 .lightbox-close {
@@ -456,6 +1013,11 @@ body.lightbox-open {
   font-size: clamp(1.1rem, 2.2vw, 1.35rem);
   font-weight: 400;
   color: var(--ink);
+  transition: color 0.15s ease;
+}
+
+.writing-entry a:hover h3 {
+  color: var(--accent);
 }
 
 .writing-entry .description {
@@ -485,15 +1047,39 @@ body.lightbox-open {
   padding: clamp(2rem, 6vw, 4rem) 1.5rem;
 }
 
-.about-content p {
+.about-content.has-photo {
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.about-photo .about-img {
+  width: 100%;
+  height: auto;
+}
+
+.about-bio p {
   font-size: 1rem;
   color: var(--muted);
   margin-bottom: 1.5rem;
 }
 
+.about-bio p:first-child {
+  color: var(--ink);
+}
+
+.about-details {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--hairline);
+}
+
 .about-content .contact {
   margin-top: 2.5rem;
-  padding-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--hairline);
 }
 
 .about-content .contact h2 {
@@ -503,6 +1089,13 @@ body.lightbox-open {
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 0.75rem;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
 }
 
 .about-content .contact a {
@@ -534,25 +1127,102 @@ body.lightbox-open {
   letter-spacing: 0.02em;
 }
 
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main {
-  flex: 1;
-}
-
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
-@media (max-width: 600px) {
+@media (min-width: 1800px) {
+  :root {
+    --gallery-max: 1680px;
+    --g-gap: 1.25rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .g-grid {
+    grid-template-columns: repeat(min(var(--g-cols, 3), 2), minmax(0, 1fr));
+  }
+
+  .g-grid > .g-item {
+    grid-column: auto !important;
+  }
+
+  .film-entry {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .project-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --g-gap: 0.75rem;
+  }
+
+  /* the masthead stops following you on small screens */
+  .site-header {
+    position: static;
+  }
+
+  .header-inner {
+    padding: 1.5rem 1rem 1.1rem;
+    gap: 0.7rem;
+  }
+
   .main-nav ul {
-    gap: 1.1rem;
+    gap: 0.35rem 1.1rem;
+  }
+
+  .main-nav a {
+    font-size: 0.85rem;
+  }
+
+  .film-entry,
+  .about-content.has-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .film-entry.no-still .film-still {
+    display: none;
+  }
+
+  .about-photo {
+    max-width: 22rem;
+  }
+}
+
+@media (max-width: 600px) {
+  /* complex rows collapse into one image per line */
+  .g-row:not(.keep-row) {
+    flex-direction: column;
+    max-width: none !important;
+  }
+
+  .g-row:not(.keep-row) > .g-item {
+    flex: none !important;
+    width: 100%;
+  }
+
+  .g-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .g-grid.keep-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .site-footer .wrap {
     flex-direction: column;
+  }
+
+  .project-list li {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
