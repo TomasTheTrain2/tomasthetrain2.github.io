@@ -55,6 +55,34 @@
    "hash": "5d4cc46aea73",
    "small": "assets/resized/800/films/dia-de-los-muertos-still.jpg"
   },
+  "assets/research/string-art/fig1-curie-reproduction.jpg": {
+   "w": 880,
+   "h": 410,
+   "hash": "5a1f0e268b41",
+   "small": "assets/resized/800/research/string-art/fig1-curie-reproduction.jpg"
+  },
+  "assets/research/string-art/fig2-pixel-intersection.jpg": {
+   "w": 720,
+   "h": 560,
+   "hash": "3c7978184820"
+  },
+  "assets/research/string-art/fig3-basic-implementation.jpg": {
+   "w": 920,
+   "h": 425,
+   "hash": "c39c44a92700",
+   "small": "assets/resized/800/research/string-art/fig3-basic-implementation.jpg"
+  },
+  "assets/research/string-art/fig4-concentric-circles.jpg": {
+   "w": 1400,
+   "h": 1180,
+   "hash": "8e3aea62f6c8",
+   "small": "assets/resized/800/research/string-art/fig4-concentric-circles.jpg"
+  },
+  "assets/research/string-art/fig5-circle-tangent-lines.jpg": {
+   "w": 440,
+   "h": 445,
+   "hash": "f111b6d71fcf"
+  },
   "assets/research/tilings-of-3d-surfaces/fig3-square-circle-divisions.jpg": {
    "w": 1254,
    "h": 578,

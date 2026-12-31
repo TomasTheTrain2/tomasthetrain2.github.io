@@ -2,6 +2,53 @@
   "intro": "",
   "papers": [
     {
+      "id": "string-art",
+      "title": "Applications of Linear Optimization to make String Art",
+      "date": "December 2026",
+      "authors": [
+        "Zeke Elsas",
+        "Tomás Rodriguez",
+        "Jade Hinz"
+      ],
+      "description": "A co-authored study using integer and linear programming to convert a grayscale image into string art, modeling nails and chords on a circle and developing methods to linearize and speed up the optimization.",
+      "pdf": "assets/research/string-art/applications-of-linear-optimization-to-make-string-art.pdf",
+      "code": "",
+      "links": [],
+      "figures": [
+        {
+          "layout": "rows",
+          "rows": [
+            [
+              {
+                "file": "assets/research/string-art/fig1-curie-reproduction.jpg",
+                "caption": "A photo and its string-art reconstruction, reproduced from Birsak et al., \u201cString Art: Towards Computational Fabrication of String Images\u201d (2018)"
+              }
+            ],
+            [
+              {
+                "file": "assets/research/string-art/fig2-pixel-intersection.jpg",
+                "caption": "A chord intersecting a pixel in the discretized grid"
+              },
+              {
+                "file": "assets/research/string-art/fig3-basic-implementation.jpg",
+                "caption": "A basic implementation on a 4\u00d74 pixel grid"
+              }
+            ],
+            [
+              {
+                "file": "assets/research/string-art/fig4-concentric-circles.jpg",
+                "caption": "Grouping chords by concentric circles to speed up computation"
+              },
+              {
+                "file": "assets/research/string-art/fig5-circle-tangent-lines.jpg",
+                "caption": "A circle with its tangent lines"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "tilings-of-3d-surfaces",
       "title": "Tilings of 3D Surfaces",
       "date": "April 2025",
