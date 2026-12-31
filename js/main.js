@@ -260,19 +260,13 @@ function vimeoThumb(watchUrl) {
   return p;
 }
 
-// A video block that loads nothing heavy until the visitor presses play.
-function videoBlock(url, { thumbnail = '', title = '', aspect = null, link = true } = {}) {
+// A video block that loads nothing heavy until the visitor presses play:
+// a poster image with a visible central play button, swapped for the real
+// <video>/iframe only once clicked.
+function videoBlock(url, { thumbnail = '', title = '', aspect = null, link = true, showTitle = false } = {}) {
   const v = parseVideo(url);
   if (!v) return '';
   const ratio = parseRatio(aspect) || 16 / 9;
-
-  if (v.provider === 'file') {
-    const poster = thumbnail ? ` poster="${esc(largeSrc(thumbnail))}"` : '';
-    return `
-      <div class="video" style="aspect-ratio:${ratio}">
-        <video src="${esc(v.src)}" controls playsinline preload="metadata"${poster} aria-label="${esc(title)}"></video>
-      </div>`;
-  }
 
   if (v.provider === 'link') {
     return `<p class="video-alt"><a href="${esc(v.watch)}" target="_blank" rel="noopener">Watch ${esc(title)} ↗</a></p>`;
@@ -283,15 +277,20 @@ function videoBlock(url, { thumbnail = '', title = '', aspect = null, link = tru
     ? `<img src="${esc(thumbSrc)}" alt="" loading="lazy" decoding="async">`
     : (v.provider === 'vimeo' ? `<img alt="" data-vimeo-thumb="${esc(v.watch)}" hidden>` : '');
 
-  const alt = link
+  const source = v.provider === 'file'
+    ? ` data-src="${esc(v.src)}"`
+    : ` data-embed="${esc(v.embed)}"`;
+
+  const alt = (link && v.provider !== 'file')
     ? `<p class="video-alt"><a href="${esc(v.watch)}" target="_blank" rel="noopener">Watch on ${v.label} ↗</a></p>`
     : '';
 
   return `
     <div class="video" style="aspect-ratio:${ratio}">
-      <button type="button" class="video-facade" data-embed="${esc(v.embed)}" data-title="${esc(title)}">
+      <button type="button" class="video-facade"${source} data-title="${esc(title)}">
         ${img}
         <span class="play-icon" aria-hidden="true"></span>
+        ${showTitle && title ? `<span class="facade-title" aria-hidden="true">${esc(title)}</span>` : ''}
         <span class="sr-only">Play video${title ? ': ' + esc(title) : ''}</span>
       </button>
     </div>${alt}`;
@@ -310,6 +309,16 @@ function initVideoFacades() {
   document.addEventListener('click', (event) => {
     const btn = event.target.closest('.video-facade');
     if (!btn) return;
+    if (btn.dataset.src) {
+      const video = document.createElement('video');
+      video.src = btn.dataset.src;
+      video.controls = true;
+      video.playsInline = true;
+      video.autoplay = true;
+      video.setAttribute('aria-label', btn.dataset.title || 'Video');
+      btn.replaceWith(video);
+      return;
+    }
     const iframe = document.createElement('iframe');
     iframe.src = btn.dataset.embed;
     iframe.title = btn.dataset.title || 'Video';
@@ -874,7 +883,7 @@ async function renderProjectGrid(config) {
   const reel = config.reel || {};
   if (reelEl && reel.video) {
     reelEl.innerHTML = `
-      ${videoBlock(reel.video, { thumbnail: reel.thumbnail, title: reel.title || 'Demo reel', aspect: reel.aspect })}
+      ${videoBlock(reel.video, { thumbnail: reel.thumbnail, title: reel.title || 'Demo reel', aspect: reel.aspect, showTitle: true })}
       ${reel.caption ? `<p class="reel-caption">${esc(reel.caption)}</p>` : ''}`;
     reelEl.hidden = false;
   }
@@ -1231,7 +1240,10 @@ async function renderResearch() {
   listEl.innerHTML = papers.map((p, i) => {
     const folder = p.folder || `assets/research/${p.id || ''}/`;
     const authors = asArray(p.authors).filter(Boolean);
-    const meta = [p.date, authors.length ? authors.join(' and ') : ''].filter(Boolean).join(' · ');
+    const authorList = authors.length > 1
+      ? `${authors.slice(0, -1).join(', ')} and ${authors[authors.length - 1]}`
+      : (authors[0] || '');
+    const meta = [p.date, authorList].filter(Boolean).join(' · ');
     const links = [];
     if (p.pdf) links.push(`<a href="${esc(resolveFile(p.pdf, folder))}" target="_blank" rel="noopener">Read the paper (PDF)</a>`);
     if (p.code) links.push(`<a href="${esc(p.code)}" target="_blank" rel="noopener">Source code ↗</a>`);

@@ -2,19 +2,22 @@
    THEME VARIABLES — change these to re-theme the whole site
    ========================================================================== */
 :root {
-  --accent: #5c7a89;  /* muted, low-saturation accent — links / hover states only */
-  --ink:    #2b2b2b;  /* dark charcoal body text */
-  --paper:  #fafafa;  /* off-white background */
-  --muted:  #767676;  /* muted grey text for secondary info / captions */
+  --accent: #c9a267;  /* muted brass/gold — links / hover states only */
+  --ink:    #ece6da;  /* warm ivory body text */
+  --paper:  #141210;  /* warm near-black background, gallery-wall dark */
+  --muted:  #9c9488;  /* warm grey text for secondary info / captions */
 
-  --hairline: rgba(0, 0, 0, 0.08); /* subtle dividers, used sparingly */
+  --hairline: rgba(236, 230, 218, 0.12); /* subtle dividers, used sparingly */
   --scrim:    rgba(10, 10, 10, 0.92); /* lightbox overlay, stays dark regardless of page theme */
-  --placeholder: #efefed; /* behind images while they load */
+  --placeholder: #1c1a17; /* behind images while they load */
+
+  --font-display: "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", Arial, sans-serif; /* big titles only: name, project/page titles */
+  --font-body: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; /* everything else */
 
   /* lightbox text sits on the dark scrim, independent of the light page theme */
   --lightbox-ink:    #f2f2ef;
   --lightbox-muted:  #b3b3ae;
-  --lightbox-accent: #9db3bd;
+  --lightbox-accent: #cbae77;
 
   --max-width: 1200px;     /* text and lists */
   --gallery-max: 1440px;   /* image galleries (keep in sync with js/main.js) */
@@ -36,7 +39,7 @@ html, body {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
@@ -203,10 +206,11 @@ h1, h2, h3, p, dl, dd, figure {
 }
 
 .page-title h1 {
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 5vw, 2.5rem);
-  font-weight: 300;
+  font-weight: 700;
   color: var(--ink);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
 }
 
 .page-title p {
@@ -224,9 +228,10 @@ h1, h2, h3, p, dl, dd, figure {
 }
 
 .intro h1 {
+  font-family: var(--font-display);
   font-size: clamp(1.6rem, 4.5vw, 2.25rem);
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .intro p {
@@ -279,6 +284,11 @@ h1, h2, h3, p, dl, dd, figure {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.work > .list-heading {
+  margin-top: 0;
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
 }
 
 .project-list {
@@ -551,12 +561,13 @@ a.g-media {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 4rem;
-  height: 4rem;
-  margin: -2rem 0 0 -2rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: -2.25rem 0 0 -2.25rem;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.45);
-  transition: background 0.15s ease;
+  background: rgba(10, 10, 10, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .play-icon::after {
@@ -566,13 +577,29 @@ a.g-media {
   top: 50%;
   transform: translate(-40%, -50%);
   border-style: solid;
-  border-width: 0.65rem 0 0.65rem 1.05rem;
+  border-width: 0.7rem 0 0.7rem 1.15rem;
   border-color: transparent transparent transparent #fff;
 }
 
 .video-facade:hover .play-icon,
 .video-facade:focus-visible .play-icon {
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(10, 10, 10, 0.55);
+  border-color: var(--accent);
+}
+
+.facade-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-top: 3.25rem;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
 }
 
 .video-alt {
@@ -667,9 +694,10 @@ a.g-media {
 }
 
 .project-head h1 {
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 5vw, 2.5rem);
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .project-meta {
