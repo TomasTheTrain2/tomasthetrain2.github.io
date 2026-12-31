@@ -1,16 +1,18 @@
 {
+  "disciplines": "3D Animation · Visual Effects · Technical Art",
   "reel": {
-    "video": "",
-    "thumbnail": "",
-    "title": "Demo Reel",
-    "caption": ""
+    "video": "assets/animation/reel/reel.mp4",
+    "thumbnail": "assets/animation/reel/reel-thumb.jpg",
+    "title": "2027 3D Animation & VFX Demo Reel",
+    "caption": "Breakdown: 0:00 ROT · 0:21 OFS Intro · 0:36 CIME Intro · 0:46 Cinema Brawl Promo"
   },
-  "showFilters": true,
+  "showFilters": false,
   "perRow": 2,
   "projects": [
     "rot",
-    "see-you-soon-i-hope",
-    "a-brilliant-idea"
+    "ofs-intro",
+    "cime-intro",
+    "cinema-brawl-promo"
   ],
   "rows": []
 }

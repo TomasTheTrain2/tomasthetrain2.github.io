@@ -42,6 +42,7 @@ async function init() {
   const page = document.body.dataset.page;
   const renderers = {
     home: renderHome,
+    'animation-2d': renderAnimation2D,
     films: renderFilms,
     'visual-art': renderVisualArt,
     research: renderResearch,
@@ -835,6 +836,39 @@ async function renderHome() {
     discEl.textContent = config.disciplines || state.site.disciplines;
   }
 
+  await renderProjectGrid(config);
+}
+
+/* ==========================================================================
+   Page: 2D Animation
+   ========================================================================== */
+async function renderAnimation2D() {
+  const [config] = await Promise.all([loadJSON('animation-2d'), loadProjects()]);
+  if (!config) return;
+
+  if (config.intro) {
+    const intro = document.getElementById('pageIntro');
+    if (intro) { intro.textContent = config.intro; intro.hidden = false; }
+  }
+
+  await renderProjectGrid(config);
+
+  const vd = config.visualDevelopment;
+  const vdEl = document.getElementById('visualDevelopment');
+  if (vd && vdEl) {
+    const hasMedia = asArray(vd.images || vd.items).length
+      || asArray(vd.rows).some((r) => asArray(Array.isArray(r) ? r : (r.items || r.images)).length);
+    if (hasMedia) {
+      vdEl.innerHTML = sectionHtml({ ...vd, layout: vd.layout || 'rows' }, { folder: '', group: 'visual-development', altFallback: vd.title || '' });
+      vdEl.hidden = false;
+      vdEl.querySelectorAll('.g-masonry').forEach(layoutMasonry);
+    }
+  }
+}
+
+// Shared by the homepage and the 2D Animation page: demo reel (if any), plus
+// the project gallery, category filters and text-only list.
+async function renderProjectGrid(config) {
   // Demo reel — only shown once a video is set.
   const reelEl = document.getElementById('reel');
   const reel = config.reel || {};

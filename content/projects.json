@@ -40,17 +40,136 @@
         "Visual Effects",
         "Creature Animation"
       ],
-      "description": "A 12-minute narrative film. I created the CG creature animation and visual effects.",
-      "thumbnail": "",
-      "video": "https://vimeo.com/1203599536/4dbcb6400f",
+      "description": "A 12-minute narrative film built around a practical/CG creature that invades a shared apartment. I modeled and sculpted the creature, animated its performance and handled the visual effects integrating it into the live-action footage.",
+      "thumbnail": "rot-thumb.jpg",
+      "video": "assets/animation/rot/rot-highlight.mp4",
+      "watchUrl": "https://vimeo.com/1203599536/4dbcb6400f",
+      "software": [
+        "Blender",
+        "Nomad Sculpt"
+      ],
+      "responsibilities": [
+        "Character modeling and sculpting",
+        "Creature animation",
+        "Visual effects"
+      ],
+      "credits": [],
+      "links": [],
+      "sections": [
+        {
+          "title": "The creature on set",
+          "text": "Stills showing the creature composited into the live-action apartment, interacting with the cast.",
+          "layout": "rows",
+          "rows": [
+            ["rot-creature-doorway.jpg"],
+            ["rot-creature-couch.jpg"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ofs-intro",
+      "title": "Oberlin Film Society Intro",
+      "folder": "assets/animation/ofs-intro/",
+      "year": "2026",
+      "runtime": "",
+      "status": "",
+      "role": "3D Modeler and Animator",
+      "categories": [
+        "3D Modeling",
+        "Animation"
+      ],
+      "description": "An animated logo sting for the Oberlin Film Society, built around an illuminated marquee-style 'OFS' sign that assembles and lights up letter by letter.",
+      "thumbnail": "ofs-intro-thumb.jpg",
+      "video": "assets/animation/ofs-intro/ofs-intro.mp4",
+      "watchUrl": "",
+      "software": [
+        "Blender"
+      ],
+      "responsibilities": [
+        "3D modeling",
+        "Animation",
+        "Lighting and materials"
+      ],
+      "credits": [],
+      "links": [],
+      "sections": []
+    },
+    {
+      "id": "cime-intro",
+      "title": "CIME Intro",
+      "folder": "assets/animation/cime-intro/",
+      "year": "2026",
+      "runtime": "",
+      "status": "",
+      "role": "3D Modeler and Animator",
+      "categories": [
+        "3D Modeling",
+        "Animation"
+      ],
+      "description": "An animated department sting for CIME, integrating photographic and film imagery into a rotating 3D camera-reel logo.",
+      "thumbnail": "cime-intro-thumb.jpg",
+      "video": "assets/animation/cime-intro/cime-intro.mp4",
+      "watchUrl": "",
+      "software": [
+        "Blender"
+      ],
+      "responsibilities": [
+        "3D modeling",
+        "Animation",
+        "Texturing"
+      ],
+      "credits": [],
+      "links": [],
+      "sections": []
+    },
+    {
+      "id": "cinema-brawl-promo",
+      "title": "Cinema Brawl Promo",
+      "folder": "assets/animation/cinema-brawl-promo/",
+      "year": "2024",
+      "runtime": "",
+      "status": "",
+      "role": "3D Modeler and Animator",
+      "categories": [
+        "Character Animation",
+        "3D Modeling"
+      ],
+      "description": "A short animated promo for the Cinema Brawl screening series, featuring a stylized camera-headed character.",
+      "thumbnail": "cinema-brawl-promo-thumb.jpg",
+      "video": "assets/animation/cinema-brawl-promo/cinema-brawl-promo.mp4",
       "watchUrl": "",
       "software": [
         "Blender",
         "Nomad Sculpt"
       ],
       "responsibilities": [
-        "CG creature animation",
-        "Visual effects"
+        "Character modeling",
+        "Animation",
+        "Texturing"
+      ],
+      "credits": [],
+      "links": [],
+      "sections": []
+    },
+    {
+      "id": "time-skip-train-station",
+      "title": "Time Skip Train Station",
+      "folder": "assets/animation/time-skip-train-station/",
+      "year": "2023",
+      "runtime": "",
+      "status": "",
+      "role": "Animator",
+      "categories": [
+        "2D Animation"
+      ],
+      "description": "A short 2D animation experiment compositing an animated train into a painted street scene.",
+      "thumbnail": "time-skip-train-station-thumb.jpg",
+      "video": "assets/animation/time-skip-train-station/time-skip-train-station.mp4",
+      "watchUrl": "",
+      "software": [],
+      "responsibilities": [
+        "Animation"
       ],
       "credits": [],
       "links": [],

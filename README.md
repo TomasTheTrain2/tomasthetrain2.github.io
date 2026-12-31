@@ -41,23 +41,26 @@ You never need to touch the HTML or JavaScript.
 
 ```
 .
-├── index.html            Animation & VFX (the homepage)
+├── index.html            3D & VFX (the homepage)
+├── animation-2d.html     2D Animation
 ├── films.html            Films
-├── visual-art.html       Visual Art (photography, painting, drawing, …)
 ├── research.html         Research
-├── writing.html          Writing
 ├── about.html            About
 ├── project.html          One page for any film or animation project
 │                         (project.html?id=rot shows ROT, etc.)
+├── visual-art.html       Visual Art — archived: no longer in the main nav,
+│                         but the page, assets and content file still work
+├── writing.html          Writing — archived, same as above
 │
 ├── content/              ← EVERYTHING YOU EDIT LIVES HERE
 │   ├── site.json         your name, email, résumé file, social links
 │   ├── animation.json    homepage: demo reel + which projects to feature
+│   ├── animation-2d.json 2D Animation page: which projects + visual development
 │   ├── projects.json     every film / animation / VFX project (one list)
 │   ├── films.json        which projects appear on the Films page, in order
-│   ├── visual-art.json   collections, galleries and layouts
+│   ├── visual-art.json   collections, galleries and layouts (archived page)
 │   ├── research.json     papers and technical work
-│   ├── writing.json      writing pieces
+│   ├── writing.json      writing pieces (archived page)
 │   ├── about.json        bio, photo, education, tools
 │   └── media.json        made automatically (image sizes) — don't edit
 │

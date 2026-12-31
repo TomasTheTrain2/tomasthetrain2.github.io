@@ -1,0 +1,25 @@
+{
+  "intro": "Hand-drawn and hybrid animation.",
+  "showFilters": false,
+  "perRow": 2,
+  "projects": [
+    "see-you-soon-i-hope",
+    "a-brilliant-idea",
+    "time-skip-train-station"
+  ],
+  "rows": [],
+  "visualDevelopment": {
+    "title": "Visual development",
+    "text": "A small selection of character and concept work related to animation. More in Visual Art.",
+    "layout": "masonry",
+    "columns": 3,
+    "images": [
+      { "file": "assets/visual-art/digital/img-0517.png", "title": "Sebastian" },
+      { "file": "assets/visual-art/digital/img-1040.jpg", "title": "Amber Character Sheet" },
+      { "file": "assets/visual-art/digital/untitled-artwork-6-copy-2.png", "title": "Mabel's Dragon" },
+      { "file": "assets/visual-art/digital/untitled-artwork-6-copy.png", "title": "Boo!" },
+      { "file": "assets/visual-art/digital/untitled-artwork.png", "title": "Xavage Barracuda" },
+      { "file": "assets/visual-art/drawing/img-3794.jpeg", "title": "Robot Conductor" }
+    ]
+  }
+}
