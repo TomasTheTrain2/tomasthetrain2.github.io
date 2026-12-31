@@ -22,22 +22,10 @@
               {
                 "file": "assets/research/string-art/fig1-curie-reproduction.jpg",
                 "caption": "A photo and its string-art reconstruction, reproduced from Birsak et al., \u201cString Art: Towards Computational Fabrication of String Images\u201d (2018)"
-              }
-            ],
-            [
-              {
-                "file": "assets/research/string-art/fig2-pixel-intersection.jpg",
-                "caption": "A chord intersecting a pixel in the discretized grid"
               },
               {
                 "file": "assets/research/string-art/fig3-basic-implementation.jpg",
                 "caption": "A basic implementation on a 4\u00d74 pixel grid"
-              }
-            ],
-            [
-              {
-                "file": "assets/research/string-art/fig4-concentric-circles.jpg",
-                "caption": "Grouping chords by concentric circles to speed up computation"
               },
               {
                 "file": "assets/research/string-art/fig5-circle-tangent-lines.jpg",
