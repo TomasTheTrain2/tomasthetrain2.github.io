@@ -1,5 +1,10 @@
 {
   "intro": "Hand-drawn and hybrid animation.",
+  "reel": {
+    "video": "assets/animation/reel-2d/reel-2d.mp4",
+    "thumbnail": "assets/animation/reel-2d/reel-2d-thumb.jpg",
+    "title": "2D Animation Demo Reel"
+  },
   "showFilters": false,
   "perRow": 2,
   "projects": [

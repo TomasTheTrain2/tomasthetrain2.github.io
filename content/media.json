@@ -19,6 +19,12 @@
    "hash": "5420909c3a38",
    "small": "assets/resized/800/animation/ofs-intro/ofs-intro-thumb.jpg"
   },
+  "assets/animation/reel-2d/reel-2d-thumb.jpg": {
+   "w": 1920,
+   "h": 1080,
+   "hash": "73634166491e",
+   "small": "assets/resized/800/animation/reel-2d/reel-2d-thumb.jpg"
+  },
   "assets/animation/reel/reel-thumb.jpg": {
    "w": 1920,
    "h": 1080,
